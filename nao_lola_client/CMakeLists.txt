@@ -36,19 +36,21 @@ set(THIS_PACKAGE_INCLUDE_DEPENDS
 add_library(msgpack_parser_lib SHARED
   src/msgpack_parser.cpp)
 
-ament_target_dependencies(msgpack_parser_lib
-  rclcpp
-  nao_lola_sensor_msgs
-  Boost)
+target_include_directories(msgpack_parser_lib PUBLIC ${Boost_INCLUDE_DIRS})
+target_link_libraries(msgpack_parser_lib
+  rclcpp::rclcpp
+  ${nao_lola_sensor_msgs_TARGETS}
+  ${Boost_LIBRARIES})
 
 # build msgpack_packer_lib
 add_library(msgpack_packer_lib SHARED
   src/msgpack_packer.cpp)
 
-ament_target_dependencies(msgpack_packer_lib
-  rclcpp
-  nao_lola_command_msgs
-  Boost)
+target_include_directories(msgpack_packer_lib PUBLIC ${Boost_INCLUDE_DIRS})
+target_link_libraries(msgpack_packer_lib
+  rclcpp::rclcpp
+  ${nao_lola_command_msgs_TARGETS}
+  ${Boost_LIBRARIES})
 
 # build nao_lola_client_node
 add_library(nao_lola_client_node SHARED
@@ -58,7 +60,10 @@ add_library(nao_lola_client_node SHARED
 target_link_libraries(nao_lola_client_node
   msgpack_parser_lib
   msgpack_packer_lib)
-ament_target_dependencies(nao_lola_client_node rcl_interfaces sensor_msgs rclcpp_components)
+target_link_libraries(nao_lola_client_node
+  ${rcl_interfaces_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${rclcpp_components_TARGETS})
 
 rclcpp_components_register_node(nao_lola_client_node
   PLUGIN "NaoLolaClient"
