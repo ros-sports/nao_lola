@@ -26,7 +26,7 @@ find_package(Boost COMPONENTS system program_options filesystem REQUIRED)
 add_library(msgpack_parser_lib SHARED
   src/msgpack_parser.cpp)
 
-target_include_directories(msgpack_parser_lib PUBLIC ${Boost_INCLUDE_DIRS})
+target_include_directories(msgpack_parser_lib PRIVATE ${Boost_INCLUDE_DIRS})
 target_link_libraries(msgpack_parser_lib
   rclcpp::rclcpp
   ${nao_sensor_msgs_TARGETS}
@@ -36,7 +36,7 @@ target_link_libraries(msgpack_parser_lib
 add_library(msgpack_packer_lib SHARED
   src/msgpack_packer.cpp)
 
-target_include_directories(msgpack_packer_lib PUBLIC ${Boost_INCLUDE_DIRS})
+target_include_directories(msgpack_packer_lib PRIVATE ${Boost_INCLUDE_DIRS})
 target_link_libraries(msgpack_packer_lib
   rclcpp::rclcpp
   ${nao_command_msgs_TARGETS}
